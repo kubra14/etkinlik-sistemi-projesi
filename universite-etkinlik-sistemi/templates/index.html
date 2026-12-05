@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+Üniversite Etkinlik Sistemi
+{% endblock %}
+
+{% block content %}
+
+<main class="container mt-5">
+
+    <div class="text-center">
+
+        <h1>
+            Üniversite Etkinlik Sistemi
+        </h1>
+
+        <p class="lead">
+            Üniversitenizdeki etkinlikleri keşfedin ve etkinliklere kayıt olun.
+        </p>
+
+        <a href="/etkinlikler" class="btn btn-primary">
+            Etkinlikleri Gör
+        </a>
+
+    </div>
+
+
+    <div class="row mt-5">
+        {% for etkinlik in etkinlikler %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ etkinlik['baslik'] }}</h5>
+                        <p class="card-text">{{ etkinlik['aciklama'] }}</p>
+                        <p class="text-muted small">
+                            📍 {{ etkinlik['yer'] }} | 📅 {{ etkinlik['tarih'] }}
+                        </p>
+                        <a href="{{ url_for('etkinlik_detay', id=etkinlik['id']) }}" class="btn btn-outline-primary btn-sm">
+                             Detayı Gör
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+</main>
+
+{% endblock %}

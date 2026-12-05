@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Yönetici Paneli{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-4">📊 Yönetici İstatistik Paneli</h3>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white p-3 shadow-sm border-0">
+                <h5>👥 Toplam Kullanıcı</h5>
+                <h2 class="display-6 font-weight-bold mb-0">{{ toplam_kullanici }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white p-3 shadow-sm border-0">
+                <h5>🎉 Toplam Etkinlik</h5>
+                <h2 class="display-6 font-weight-bold mb-0">{{ toplam_etkinlik }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-warning text-dark p-3 shadow-sm border-0">
+                <h5>📝 Toplam Kayıt</h5>
+                <h2 class="display-6 font-weight-bold mb-0">{{ toplam_kayit }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-4">
+        <div class="card-body">
+            <h5 class="card-title">🔥 En Popüler Etkinlik</h5>
+            {% if populer_etkinlik and populer_etkinlik['baslik'] %}
+                <p class="card-text fs-5">
+                    <strong>{{ populer_etkinlik['baslik'] }}</strong> 
+                    <span class="badge bg-danger ms-2">{{ populer_etkinlik['kayit_sayisi'] }} Katılımcı</span>
+                </p>
+            {% else %}
+                <p class="text-muted mb-0">Henüz hiçbir etkinliğe kayıt yapılmamış.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

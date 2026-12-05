@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Yeni Etkinlik Ekle{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm col-md-8 mx-auto">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Yeni Etkinlik Oluştur</h4>
+        </div>
+        <div class="card-body p-4">
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/etkinlik-ekle">
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">Etkinlik Başlığı *</label>
+                    <input type="text" name="baslik" class="form-control" placeholder="Örn: Yapay Zeka Semineri" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">Kategori *</label>
+                    <select name="kategori_id" class="form-select" required>
+                        <option value="">Kategori Seçiniz</option>
+                        {% for kat in kategoriler %}
+                            <option value="{{ kat.id }}">{{ kat.ad }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Tarih *</label>
+                        <input type="date" name="tarih" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Saat *</label>
+                        <input type="time" name="saat" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label">Konum / Salon *</label>
+                        <input type="text" name="konum" class="form-control" placeholder="Örn: Konferans Salonu B" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Kontenjan</label>
+                        <input type="number" name="kontenjan" class="form-control" min="1" placeholder="100">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Açıklama</label>
+                    <textarea name="aciklama" class="form-control" rows="4" placeholder="Etkinlik hakkında detaylı bilgi..."></textarea>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="/etkinlikler" class="btn btn-secondary">İptal</a>
+                    <button type="submit" class="btn btn-success px-4">Etkinliği Yayınla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

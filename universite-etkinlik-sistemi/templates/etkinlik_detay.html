@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ etkinlik['baslik'] if etkinlik else 'Etkinlik Detayı' }}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    {% if etkinlik %}
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title">{{ etkinlik['baslik'] }}</h1>
+                <hr>
+
+                <p><strong>Tarih:</strong> {{ etkinlik['tarih'] }}</p>
+                <p><strong>Saat:</strong> {{ etkinlik['saat'] }}</p>
+                <p><strong>Konum:</strong> {{ etkinlik['konum'] }}</p>
+                <p><strong>Kategori:</strong> {{ etkinlik['kategori_adi'] }}</p>
+
+                <p>
+                    <strong>Toplam Kontenjan:</strong> {{ etkinlik['kontenjan'] }} Kişi <br>
+                    <strong>Kayıtlı Sayısı:</strong> {{ kayit_sayisi }} Kişi <br>
+                    <strong>Kalan Kontenjan:</strong> 
+                    <span class="badge {% if kalan_kontenjan > 0 %}bg-success{% else %}bg-danger{% endif %}">
+                        {{ kalan_kontenjan }} Kişi Kaldı
+                    </span>
+                </p>
+
+                <h4 class="mt-4">Etkinlik Hakkında</h4>
+                <p>{{ etkinlik['aciklama'] }}</p>
+
+                <!-- Normal Kullanıcı Butonları -->
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <a href="/etkinlikler" class="btn btn-secondary">← Etkinliklere Dön</a>
+
+                    {% if gecmis_mi %}
+                        <button class="btn btn-danger" disabled>Bu Etkinliğin Tarihi Geçti</button>
+                    {% elif session.get('user_id') %}
+                        {% if kayitli_mi %}
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-success py-2 px-3">✓ Kayıtlısınız</span>
+                                <form method="POST" action="/etkinlik-kayit-iptal/{{ etkinlik['id'] }}" onsubmit="return confirm('Kaydınızı iptal etmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-outline-danger">Kaydı İptal Et</button>
+                                </form>
+                            </div>
+                        {% elif kontenjan_dolu %}
+                            <button class="btn btn-warning" disabled>Kontenjan Doldu</button>
+                        {% else %}
+                            <form method="POST" action="/etkinlige-katil/{{ etkinlik['id'] }}" class="m-0">
+                                <button type="submit" class="btn btn-primary">Etkinliğe Kayıt Ol</button>
+                            </form>
+                        {% endif %}
+                    {% else %}
+                        <a href="/giris" class="btn btn-warning">Kayıt Olmak İçin Giriş Yap</a>
+                    {% endif %}
+                </div>
+
+                <!-- 14. GÜN: YÖNETİCİ İŞLEMLERİ (Sadece Admin Görür) -->
+                {% if session.get('role') == 'admin' %}
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="/etkinlik-duzenle/{{ etkinlik['id'] }}" class="btn btn-warning btn-sm">
+                            ✏️ Etkinliği Düzenle
+                        </a>
+                        <form method="POST" action="/etkinlik-sil/{{ etkinlik['id'] }}" onsubmit="return confirm('DİKKAT: Bu etkinliği ve kayıtlı tüm katılımcı listesini silmek istediğinize emin misiniz?');" class="m-0">
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                🗑️ Etkinliği Sil
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">Etkinlik bulunamadı veya silinmiş olabilir.</div>
+        <a href="/etkinlikler" class="btn btn-secondary">Etkinliklere Dön</a>
+    {% endif %}
+</div>
+{% endblock %}

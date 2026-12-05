@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Profilim{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card col-md-6 mx-auto shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Kullanıcı Profili</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Ad Soyad:</strong> {{ session.get('ad_soyad') }}</p>
+            <p><strong>E-posta:</strong> {{ session.get('email') }}</p>
+            <p><strong>Rol:</strong> <span class="badge bg-info">{{ session.get('rol') }}</span></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

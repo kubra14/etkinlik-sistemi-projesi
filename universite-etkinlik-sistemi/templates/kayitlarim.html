@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Etkinliklerim{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-4">📋 Kayıtlı Olduğum Etkinlikler</h3>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">🚀 Yaklaşan Etkinlikler</h5>
+            <span class="badge bg-light text-primary">{{ yaklasan_etkinlikler|length }}</span>
+        </div>
+        <div class="card-body">
+            {% if yaklasan_etkinlikler %}
+                <div class="list-group list-group-flush">
+                    {% for e in yaklasan_etkinlikler %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <div>
+                                <span class="badge bg-info text-dark mb-1">{{ e['kategori_adi'] }}</span>
+                                <h5 class="mb-1">
+                                    <a href="/etkinlik-detay/{{ e['id'] }}" class="text-decoration-none text-dark">{{ e['baslik'] }}</a>
+                                </h5>
+                                <small class="text-muted">
+                                    📅 <strong>{{ e['tarih'] }}</strong> | ⏰ {{ e['saat'] }} | 📍 {{ e['konum'] }}
+                                </small>
+                            </div>
+    
+                            <div>
+                                <form method="POST" action="/etkinlik-kayit-iptal/{{ e['id'] }}" onsubmit="return confirm('Bu etkinliğe olan kaydınızı iptal etmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Kaydı İptal Et</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-light text-center mb-0">
+                    Yaklaşan kayıtlı bir etkinliğiniz bulunmuyor. <br>
+                    <a href="/etkinlikler" class="btn btn-sm btn-primary mt-2">Yeni Etkinlikleri Keşfet</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">⏳ Geçmiş Etkinlikler</h5>
+            <span class="badge bg-light text-secondary">{{ gecmis_etkinlikler|length }}</span>
+        </div>
+        <div class="card-body">
+            {% if gecmis_etkinlikler %}
+                <div class="list-group list-group-flush">
+                    {% for e in gecmis_etkinlikler %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center py-3 opacity-75">
+                            <div>
+                                <span class="badge bg-secondary mb-1">{{ e['kategori_adi'] }}</span>
+                                <h6 class="mb-1 text-muted">{{ e['baslik'] }}</h6>
+                                <small class="text-muted">
+                                    📅 {{ e['tarih'] }} | 📍 {{ e['konum'] }}
+                                </small>
+                            </div>
+                            <div>
+                                <span class="badge bg-secondary">Tamamlandı</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted text-center mb-0">Henüz geçmiş bir etkinliğiniz bulunmamaktadır.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
